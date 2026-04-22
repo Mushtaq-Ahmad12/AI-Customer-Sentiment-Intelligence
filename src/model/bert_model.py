@@ -141,7 +141,7 @@ class BERTModel:
         from torch.optim import AdamW
         from transformers import get_linear_schedule_with_warmup, DistilBertForSequenceClassification, DistilBertTokenizer
         from sklearn.utils.class_weight import compute_class_weight
-        from sklearn.metrics import f1_score, confusion_matrix
+        from sklearn.metrics import f1_score, confusion_matrix, accuracy_score
         from sklearn.model_selection import train_test_split
 
         # 1. Setup Labels & Model
@@ -236,6 +236,12 @@ class BERTModel:
         self._pipeline = hf_pipeline("text-classification", model=model, tokenizer=tokenizer, device=device, top_k=None)
         self.is_loaded = True
         logger.info(f"✅ {self.task} fine-tuning complete.")
+        
+        return {
+            "test_accuracy": accuracy_score(val_true, val_preds),
+            "f1_macro": f1,
+            "status": "fine-tuned"
+        }
 
     # ── Prediction (Calibrated) ─────────────────────────
     def predict(self, text: str, temperature: float = 1.5, threshold: float = 0.45) -> dict:

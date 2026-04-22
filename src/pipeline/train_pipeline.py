@@ -129,27 +129,23 @@ class TrainPipeline:
 
         # ── Step 3b: Fine-tune BERT (Top Priority) ─────
         logger.info("🚀 Fine-tuning DistilBERT models (Semantic Optimization)...")
-        self.bert_sentiment.fine_tune(
+        results["BERT_sentiment"] = self.bert_sentiment.fine_tune(
             sentiment_df["clean_bert"].tolist(),
             sentiment_df["label"].tolist(),
             epochs=3
         )
-        # Note: Emotion fine-tuning with sample weights is handled in a specialized method if needed,
-        # but for now we run standard fine-tune first.
-        self.bert_emotion.fine_tune(
+        results["BERT_emotion"] = self.bert_emotion.fine_tune(
             emotion_df["clean_bert"].tolist(),
             emotion_df["label"].tolist(),
             epochs=3
         )
-        results["BERT_sentiment"] = {"status": "fine-tuned", "model": "DistilBERT"}
-        results["BERT_emotion"]   = {"status": "fine-tuned", "model": "DistilBERT"}
 
         # ── Step 4: Save models ────────────────────────
         logger.info("Step 4/4 — Saving models...")
         self.sentiment_model.save()
         self.emotion_model.save()
-        # BERT models are saved internally in fine_tune() if configured, 
-        # but you can add explicit save here.
+        self.bert_sentiment.save()
+        self.bert_emotion.save()
 
         elapsed = time.time() - start
         self._print_summary(results, elapsed)
