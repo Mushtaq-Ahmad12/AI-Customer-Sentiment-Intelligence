@@ -1,0 +1,50 @@
+# ============================================================
+#  Central Configuration — AI Customer Sentiment Intelligence
+# ============================================================
+
+# --------------- Paths ---------------
+paths:
+  raw_data:       "data/raw"
+  processed_data: "data/processed"
+  models:         "models"
+
+# --------------- Sentiment Model ---------------
+sentiment:
+  labels:         ["Negative", "Neutral", "Positive"]
+  model_file:     "models/sentiment_model.pkl"
+  vectorizer_file: "models/sentiment_vectorizer.pkl"
+
+# --------------- Emotion Model ---------------
+emotion:
+  labels:         ["Happy", "Sad", "Angry", "Fearful", "Neutral"]
+  model_file:     "models/emotion_model.pkl"
+  vectorizer_file: "models/emotion_vectorizer.pkl"
+  # HuggingFace dair-ai/emotion class → our label mapping
+  label_map:
+    0: "Sad"       # sadness
+    1: "Happy"     # joy
+    2: "Happy"     # love (mapped to Happy)
+    3: "Angry"     # anger
+    4: "Fearful"   # fear
+    5: "Neutral"   # surprise
+
+# --------------- Training ---------------
+training:
+  test_size:      0.2
+  random_state:   42
+  max_features:   20000
+  ngram_range:    [1, 3]
+  solver:         "lbfgs"
+  max_iter:       2000
+  C:              2.0
+
+# --------------- Keyword Extraction ---------------
+keywords:
+  top_n:          10
+  min_length:     4
+
+# --------------- Dashboard ---------------
+dashboard:
+  title:          "AI Customer Sentiment Intelligence"
+  subtitle:       "Real-Time NLP Analytics System"
+  theme_color:    "#6C63FF"

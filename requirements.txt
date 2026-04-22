@@ -1,0 +1,52 @@
+# ============================================================
+#  AI Customer Sentiment Intelligence — Dependencies
+#  Full stack: LR + LSTM + BERT + Flask API + Streamlit UI
+# ============================================================
+
+# --- Core ML ---
+scikit-learn>=1.8.0
+numpy>=2.4.4
+pandas>=3.0.2
+joblib>=1.5.3
+
+# --- NLP ---
+nltk>=3.9.4
+spacy>=3.8.14
+rake-nltk>=1.0.6
+emoji>=2.15.0
+
+# --- Deep Learning (LSTM) ---
+torch>=2.11.0
+torchvision>=0.26.0
+
+# --- Transformers (BERT) ---
+transformers>=5.5.4
+huggingface-hub>=1.11.0
+datasets>=4.8.4
+sentencepiece>=0.2.1
+
+# --- Flask REST API ---
+flask>=3.1.3
+flask-cors>=6.0.2
+
+# --- Streamlit Dashboard ---
+streamlit>=1.56.0
+
+# --- Visualization ---
+plotly>=6.7.0
+matplotlib>=3.10.8
+seaborn>=0.13.2
+wordcloud>=1.9.6
+
+# --- Config & Utilities ---
+pyyaml>=6.0.3
+python-dotenv>=1.2.2
+tqdm>=4.67.3
+requests>=2.33.1
+
+# --- Testing ---
+pytest>=9.0.3
+
+# --- Notebooks ---
+jupyter>=1.1.1
+ipykernel>=7.2.0

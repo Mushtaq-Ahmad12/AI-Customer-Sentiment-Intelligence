@@ -1,0 +1,75 @@
+# ============================================================
+#  AI Customer Sentiment Intelligence — .gitignore
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# --- Environment Variables ---
+.env
+.env.local
+.env.*.local
+*.env
+
+# --- Data (large files — keep only .gitkeep) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Models (large binaries) ---
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.bin
+*.onnx
+*.pkl
+*.h5
+
+# --- Notebooks checkpoints ---
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# --- MLflow / Experiment Tracking ---
+mlruns/
+mlartifacts/
+
+# --- Logs ---
+logs/
+*.log
+*.out
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.suo
+*.user
+*.VC.db
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Coverage & Testing ---
+.coverage
+htmlcov/
+.pytest_cache/
