@@ -92,11 +92,11 @@ class BERTModel:
 
         # Senior Label Mapping (Strict)
         if task == "sentiment":
-            self.label_map = {0: "Negative", 1: "Neutral", 2: "Positive"}
-            self._hf_model = "distilbert-base-uncased" # Switch to base model
+            self.label_map = _SENTIMENT_MAP
+            self._hf_model = _HF_SENTIMENT_MODEL
         else:
-            self.label_map = {0: "Happy", 1: "Sad", 2: "Angry", 3: "Fearful", 4: "Neutral"}
-            self._hf_model = "distilbert-base-uncased"
+            self.label_map = _EMOTION_MAP
+            self._hf_model = _HF_EMOTION_MODEL
 
         self.label_colors = _SENTIMENT_COLORS if task == "sentiment" else _EMOTION_COLORS
         self.label_emojis = _SENTIMENT_EMOJI  if task == "sentiment" else _EMOTION_EMOJI
@@ -263,6 +263,14 @@ class BERTModel:
             total = sum(calibrated.values())
             calibrated = {k: round(v / total, 4) for k, v in calibrated.items()}
 
+            # ── Senior Label Remapping ──
+            # Map HF labels (e.g., LABEL_1, POSITIVE) to our schema (Positive)
+            remapped_calibrated = {}
+            for raw_lbl, score in calibrated.items():
+                target_lbl = self.label_map.get(raw_lbl, raw_lbl)
+                remapped_calibrated[target_lbl] = remapped_calibrated.get(target_lbl, 0) + score
+            
+            calibrated = remapped_calibrated
             best_label = max(calibrated, key=calibrated.get)
             confidence = calibrated[best_label]
 
@@ -276,7 +284,7 @@ class BERTModel:
                 "scores":     calibrated,
                 "color":      self.label_colors.get(best_label, "#95A5A6"),
                 "emoji":      self.label_emojis.get(best_label, "😐"),
-                "model":      "distilbert-calibrated-v2",
+                "model":      f"bert-{self.task}-v2",
             }
         except Exception as e:
             logger.warning(f"Prediction error: {e}")
@@ -307,7 +315,7 @@ class BERTModel:
         if path is None:
             path = f"models/bert_{self.task}"
         
-        if os.path.exists(path):
+        if os.path.isdir(path):
             from transformers import pipeline as hf_pipeline
             logger.info(f"[BERT] Loading local fine-tuned model from {path}...")
             self._pipeline = hf_pipeline(
